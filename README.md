@@ -55,7 +55,8 @@ flowchart TD
    docker start azurite-blob cosmos-emulator
    ```
 2. Install dependencies: `pip install -r requirements.txt`
-3. Settings live in `.env` (local emulator defaults; never commit real Azure keys).
+3. Create your settings file: `Copy-Item .env.example .env`. The example holds the public emulator
+   defaults; `.env` is git-ignored, so real Azure keys go only there.
 4. Create at least one user (you are asked for the password):
    ```
    python users.py alice bronze_read silver_read gold_read
