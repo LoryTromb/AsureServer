@@ -36,9 +36,9 @@ def _cosmos_database():
     return client.create_database_if_not_exists(id=os.environ["COSMOS_DATABASE"])
 
 
-def get_cosmos_container(env_var):
-    """Return the Cosmos container named by `env_var`, partitioned by product."""
+def get_cosmos_container(env_var, partition_key="/product_id"):
+    """Return the Cosmos container named by `env_var`, creating it on first use."""
     return _cosmos_database().create_container_if_not_exists(
         id=os.environ[env_var],
-        partition_key=PartitionKey(path="/product_id"),
+        partition_key=PartitionKey(path=partition_key),
     )
